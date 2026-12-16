@@ -3,107 +3,252 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CoinTikTok</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Transfer Demo</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f3f7;font-family:Arial;color:#292631}
-.app{max-width:430px;margin:auto;min-height:100vh;padding:18px}
-header{text-align:center;padding:18px;font-weight:bold;font-size:22px}
-.demo{text-align:center;background:#ffe8f1;color:#bd286b;padding:10px;border-radius:10px;font-size:11px}
-h2{text-align:center;font-size:20px;margin:25px 0}
-.balance{text-align:center;font-size:29px;font-weight:bold;margin:30px 0}
-small{color:#888;font-size:11px}
-label{display:block;font-size:13px;margin:18px 0 8px}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:white}
-.user{display:none;background:white;padding:12px;border-radius:10px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.opt{background:white;border:1px solid #ddd;border-radius:10px;padding:14px 4px;text-align:center}
-.opt.active{border:2px solid #e52d83;color:#d32678}
-button{cursor:pointer}
-.primary{width:100%;padding:15px;border:0;border-radius:12px;color:white;font-weight:bold;background:linear-gradient(90deg,#7554c8,#ee2d83);margin-top:20px}
-.summary{background:white;padding:15px;border-radius:12px;margin-top:20px;display:flex;justify-content:space-between}
-.note{text-align:center;color:#888;font-size:11px;margin-top:15px;line-height:1.5}
-#result{display:none;text-align:center;padding-top:50px}
-.check{font-size:55px;color:#20ad68}
-.row{display:flex;justify-content:space-between;padding:12px;background:white;margin-top:5px;font-size:12px}
+body{
+ margin:0;background:#f5f5f7;color:#292929;
+ font-family:Arial,sans-serif
+}
+.app{max-width:430px;margin:auto;min-height:100vh;background:#fff;padding:18px}
+header{text-align:center;font-size:19px;font-weight:bold;padding:12px}
+.demo{text-align:center;background:#fff0f6;color:#d52d80;padding:9px;border-radius:9px;font-size:11px}
+h2{text-align:center;font-size:19px;margin:25px 0}
+.balance{text-align:center;font-size:27px;font-weight:bold;margin:30px 0 35px}
+small{display:block;font-size:11px;color:#999;font-weight:normal;margin-top:8px}
+label{display:block;font-size:13px;margin:20px 0 10px}
+input{
+ width:100%;padding:14px;border:1px solid #ddd;
+ border-radius:10px;font-size:16px
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{padding:14px 3px;background:white;border:1px solid #ddd;border-radius:10px}
+.opt.active{border:2px solid #df3990;color:#d52d80}
+.primary{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,#ee42a1,#d52b9c);
+ color:white;font-size:16px;font-weight:bold;margin-top:22px
+}
+.custom{
+ width:100%;padding:14px;background:#fff;border:1px solid #ddd;
+ border-radius:10px;text-align:left;font-size:15px
+}
+.summary{display:flex;justify-content:space-between;padding:15px 0}
+.note{text-align:center;font-size:10px;color:#999;line-height:1.6;margin-top:18px}
+
+/* CUSTOM MODAL */
+.overlay{
+ display:none;position:fixed;inset:0;background:#0006;
+ align-items:flex-end;justify-content:center;z-index:10
+}
+.modal{
+ width:100%;max-width:430px;background:white;
+ border-radius:22px 22px 0 0;padding:18px 20px 28px;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head b{flex:1;text-align:center;font-size:17px}
+.close{border:0;background:none;font-size:23px;color:#888}
+.coinbox{border:1px solid #d7a0bf;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}
+.coin{color:#d69d26;font-size:22px}
+.coinbox input{border:0;padding:3px;outline:none;font-size:20px;font-weight:bold;min-width:0}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:18px}
+.key{
+ border:0;background:white;padding:15px 5px;
+ font-size:19px;color:#333;border-radius:9px
+}
+.key:active{background:#f4eaf2}
+.key.purple{color:#8055c9}
+.total{margin-top:20px;color:#777;font-size:13px}
+.total strong{display:block;font-size:20px;color:#292929;margin-top:6px}
+.confirm{margin-top:15px}
+#result{display:none;text-align:center;padding-top:60px}
+.check{font-size:55px;color:#20a66b}
+.row{display:flex;justify-content:space-between;background:#f7f7f7;padding:13px;margin:5px 0;font-size:12px}
 </style>
 </head>
+
 <body>
 <div class="app">
-<header>🎵 COINTIKTOK</header>
-<div class="demo">BẢN DEMO · KHÔNG PHẢI DỊCH VỤ TIKTOK</div>
+<header>🎵 TikTok Transfer</header>
+<div class="demo">DEMO INTERFACE – KHÔNG GIAO DỊCH XU THẬT</div>
 
 <div id="exchange">
 <h2>Exchange</h2>
+
 <div class="balance">
 98,549,475,646.24
-<br><small>Số dư điểm mô phỏng</small>
+<small>Available demo balance</small>
 </div>
 
-<label>TikTok username (minh họa)</label>
+<label>TikTok username</label>
 <input id="username" placeholder="@username">
 
 <label>Exchange earnings for Coins</label>
 <div class="grid">
-<button class="opt active" onclick="pick(250,this)">🟡 250</button>
-<button class="opt" onclick="pick(500,this)">🟡 500</button>
-<button class="opt" onclick="pick(15000,this)">🟡 15,000</button>
+<button class="opt" onclick="quick(250,this)">🟡 250</button>
+<button class="opt" onclick="quick(500,this)">🟡 500</button>
+<button class="opt" onclick="quick(15000,this)">🟡 15,000</button>
 </div>
 
-<label>Custom number or amount</label>
-<input id="amount" type="number" value="250" oninput="update()">
+<label>Number of Coins</label>
+<button class="custom" onclick="openModal()">
+ 🟡 <span id="displayAmount">Nhập số xu tùy chỉnh</span>
+ <span style="float:right">✎</span>
+</button>
 
 <div class="summary">
 <span>Total</span>
-<b id="total">250 điểm</b>
+<strong id="total">0 Coins</strong>
 </div>
 
 <button class="primary" onclick="exchange()">Exchange</button>
 
 <div class="note">
-Đây là giao dịch thử nghiệm. Không chuyển xu,
-không thu tiền và không tác động đến tài khoản TikTok.
+Đây là bản mô phỏng giao diện độc lập.
+Không thu tiền, không gửi xu và không kết nối TikTok.
 </div>
 </div>
 
 <div id="result">
 <div class="check">✓</div>
 <h2>Demo completed!</h2>
-<p>Đã tạo biên nhận thử nghiệm.</p>
+<p>Biên nhận mô phỏng</p>
 <div class="row"><span>Recipient</span><b id="recipient"></b></div>
-<div class="row"><span>Points</span><b id="points"></b></div>
+<div class="row"><span>Coins</span><b id="coins"></b></div>
 <div class="row"><span>Status</span><b>DEMO ONLY</b></div>
 <div class="row"><span>Reference</span><b id="reference"></b></div>
 <button class="primary" onclick="location.reload()">Go back</button>
 </div>
 </div>
 
+<!-- CUSTOM COIN KEYBOARD -->
+<div class="overlay" id="overlay">
+<div class="modal">
+
+<div class="modal-head">
+<button class="close" onclick="closeModal()">×</button>
+<b>Custom</b>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+
+<label>Number of coins</label>
+<div class="coinbox">
+<span class="coin">🟡</span>
+<input id="coinInput" type="text" inputmode="none"
+placeholder="0" readonly>
+</div>
+
+<div class="total">
+Total
+<strong id="modalTotal">0 Coins</strong>
+</div>
+
+<div class="keypad">
+<button class="key" onclick="key('1')">1</button>
+<button class="key purple" onclick="key('2')">2</button>
+<button class="key" onclick="key('3')">3</button>
+
+<button class="key purple" onclick="key('4')">4</button>
+<button class="key" onclick="key('5')">5</button>
+<button class="key purple" onclick="key('6')">6</button>
+
+<button class="key" onclick="key('7')">7</button>
+<button class="key purple" onclick="key('8')">8</button>
+<button class="key" onclick="key('9')">9</button>
+
+<button class="key" onclick="key('000')">000</button>
+<button class="key purple" onclick="key('0')">0</button>
+<button class="key" onclick="backspace()">⌫</button>
+</div>
+
+<button class="primary confirm" onclick="confirmCoins()">
+Confirm
+</button>
+</div>
+</div>
+
 <script>
-let selected=250;
-function pick(n,el){
-selected=n;
-document.getElementById('amount').value=n;
-document.querySelectorAll('.opt').forEach(x=>x.classList.remove('active'));
-el.classList.add('active');
-update();
+let amount="";
+
+function format(n){
+ return Number(n||0).toLocaleString("en-US");
 }
+
 function update(){
-let n=Number(document.getElementById('amount').value)||0;
-document.getElementById('total').textContent=n.toLocaleString('vi-VN')+' điểm';
+ document.getElementById("displayAmount").textContent=
+ amount ? format(amount)+" Coins" : "Nhập số xu tùy chỉnh";
+ document.getElementById("total").textContent=
+ format(amount)+" Coins";
 }
+
+function quick(n,el){
+ amount=String(n);
+ document.querySelectorAll(".opt").forEach(
+ x=>x.classList.remove("active")
+ );
+ el.classList.add("active");
+ update();
+}
+
+function openModal(){
+ document.getElementById("overlay").style.display="flex";
+ document.getElementById("coinInput").value=amount;
+ updateModal();
+}
+
+function closeModal(){
+ document.getElementById("overlay").style.display="none";
+}
+
+function key(n){
+ if(amount.length>=12)return;
+ amount+=n;
+ updateModal();
+}
+
+function backspace(){
+ amount=amount.slice(0,-1);
+ updateModal();
+}
+
+function updateModal(){
+ document.getElementById("coinInput").value=format(amount);
+ document.getElementById("modalTotal").textContent=
+ format(amount)+" Coins";
+}
+
+function confirmCoins(){
+ if(!amount||Number(amount)<=0){
+ alert("Vui lòng nhập số xu hợp lệ");
+ return;
+ }
+ document.querySelectorAll(".opt").forEach(
+ x=>x.classList.remove("active")
+ );
+ update();
+ closeModal();
+}
+
 function exchange(){
-let u=document.getElementById('username').value.trim();
-let n=Number(document.getElementById('amount').value);
-if(!u){alert('Hãy nhập username demo');return;}
-if(!Number.isSafeInteger(n)||n<1){alert('Số điểm không hợp lệ');return;}
-document.getElementById('recipient').textContent=u;
-document.getElementById('points').textContent=n.toLocaleString('vi-VN');
-document.getElementById('reference').textContent='DEMO-'+Date.now();
-document.getElementById('exchange').style.display='none';
-document.getElementById('result').style.display='block';
+ let u=document.getElementById("username").value.trim();
+ if(!u){
+ alert("Vui lòng nhập username demo");
+ return;
+ }
+ if(!amount||Number(amount)<=0){
+ alert("Vui lòng chọn số xu trước");
+ return;
+ }
+
+ document.getElementById("recipient").textContent=u;
+ document.getElementById("coins").textContent=format(amount);
+ document.getElementById("reference").textContent=
+ "DEMO-"+Date.now();
+
+ document.getElementById("exchange").style.display="none";
+ document.getElementById("result").style.display="block";
 }
 </script>
 </body>
 </html>
-
